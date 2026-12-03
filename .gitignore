@@ -1,0 +1,35 @@
+# ---- Credentials / secrets (NEVER commit — public repo) ----
+# API keys, service-account keys, OAuth client secrets, tokens
+*.key
+*.pem
+*-key.json
+*-sa.json
+service-account*.json
+sa-key*.json
+client_secret*.json
+credentials*.json
+secrets*.json
+.env
+.env.*
+!.env.example
+config.local.*
+secrets/
+.secrets/
+
+# ---- Node / build ----
+node_modules/
+dist/
+build/
+*.zip
+*.crx
+*.pem.pub
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Scratch ----
+tmp/
+*.log

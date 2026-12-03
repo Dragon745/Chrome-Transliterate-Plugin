@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Urdu → Roman Transliterator",
+  "version": "0.0.1",
+  "description": "Transliterates Urdu (native script) to Roman Urdu using a self-growing dictionary + Gemini on Vertex AI.",
+  "permissions": ["storage", "unlimitedStorage", "alarms", "activeTab", "notifications"],
+  "host_permissions": [
+    "https://oauth2.googleapis.com/*",
+    "https://storage.googleapis.com/*",
+    "https://*.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Urdu Transliterator"
+  },
+  "options_page": "src/options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/lib/translit.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

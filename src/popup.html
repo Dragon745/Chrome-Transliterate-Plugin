@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Urdu Transliterator</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --fg: #1a1a1a;
+        --muted: #666;
+        --bg: #fff;
+        --accent: #2563eb;
+        --ok: #15803d;
+        --err: #b91c1c;
+        --border: #e2e2e2;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fg: #e8e8e8;
+          --muted: #9aa0a6;
+          --bg: #1f1f1f;
+          --accent: #60a5fa;
+          --ok: #4ade80;
+          --err: #f87171;
+          --border: #333;
+        }
+      }
+      body {
+        width: 280px;
+        margin: 0;
+        padding: 14px 16px;
+        font: 13px/1.4 system-ui, sans-serif;
+        color: var(--fg);
+        background: var(--bg);
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 10px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 0;
+        border-top: 1px solid var(--border);
+      }
+      button {
+        font: inherit;
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--accent);
+        color: #fff;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .hint {
+        margin-top: 10px;
+        font-size: 11px;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+      .hint b {
+        color: var(--fg);
+        font-weight: 600;
+      }
+      #status {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+        min-height: 1.4em;
+      }
+      #status.ok {
+        color: var(--ok);
+      }
+      #status.err {
+        color: var(--err);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Urdu → Roman Transliterator</h1>
+    <div class="row">
+      <label for="roman">Show Roman (replace text)</label>
+      <input type="checkbox" id="roman" />
+    </div>
+    <div class="row">
+      <span>GCP connection</span>
+      <button id="test">Test auth</button>
+    </div>
+    <div class="row">
+      <span id="dict-info">Dictionary: —</span>
+      <button id="sync" title="Pull the latest shared dictionary from the cloud">Sync now</button>
+    </div>
+    <div class="row">
+      <span>This page</span>
+      <button id="scan">Transliterate Now</button>
+    </div>
+    <div class="row">
+      <span id="instant-info">Unknown → online</span>
+      <button id="instant">Instant Request</button>
+    </div>
+    <div class="row">
+      <span id="queue-info">Collected: —</span>
+      <button id="process">Batch Request</button>
+    </div>
+    <div class="hint">
+      <b>Transliterate Now</b>: wraps this page’s Urdu words and collects unknown ones (free).
+      <b>Instant Request</b>: resolves this page’s unknown words online right now (full price).
+      <b>Batch Request</b>: submits everything collected across pages (async, ~50% cheaper).
+      <b>Show Roman</b>: on → Roman replaces the Urdu inline; off → original text.
+      <b>Sync now</b>: pull the latest shared dictionary.
+    </div>
+    <div id="status">Press “Sync” to pull the dictionary, then “Transliterate Now” on a page.</div>
+    <script src="popup.js"></script>
+  </body>
+</html>

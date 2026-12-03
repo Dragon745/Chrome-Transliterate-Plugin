@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Urdu Transliterator — Options</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --fg: #1a1a1a;
+        --muted: #666;
+        --bg: #fff;
+        --border: #e2e2e2;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --fg: #e8e8e8; --muted: #9aa0a6; --bg: #1f1f1f; --border: #333; }
+      }
+      body {
+        max-width: 520px;
+        margin: 32px auto;
+        padding: 0 20px;
+        font: 14px/1.5 system-ui, sans-serif;
+        color: var(--fg);
+        background: var(--bg);
+      }
+      h1 { font-size: 18px; }
+      .field { margin: 16px 0; }
+      label { display: block; font-weight: 600; margin-bottom: 4px; }
+      input[type="number"] { width: 120px; padding: 5px 8px; font: inherit; }
+      .readonly { color: var(--muted); font-family: ui-monospace, monospace; font-size: 13px; }
+      .readonly div { padding: 2px 0; }
+      #saved { color: var(--muted); font-size: 12px; min-height: 1.2em; }
+      hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Urdu → Roman Transliterator — Options</h1>
+
+    <div class="field">
+      <p class="readonly" style="font-family: inherit">
+        There are no batch settings: the pending queue is submitted only when you
+        press <b>Send batch</b> in the popup. Use <b>Transliterate now</b> for an
+        instant (online) pass on the current page.
+      </p>
+    </div>
+
+    <hr />
+    <h2 style="font-size: 15px">GCP target (fixed)</h2>
+    <div class="readonly" id="target"></div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
